@@ -1,0 +1,192 @@
+{
+  "project_name": "Architectural Generative Floor Plan Engine",
+  "version": "1.2",
+  "last_updated": "2026-03-19",
+  "description": "Cơ sở dữ liệu lưu trữ các quy tắc (Heuristics), trọng số liên kết (Adjacency Weights) và logic không gian được huấn luyện từ các bản vẽ thực tế để AI sắp xếp mặt bằng.",
+  "processed_images": [
+    "1.jpg", "2.jpg", "Cau thang.jpg", "Mat bang.jpg", "phong ngu.jpg", "phong ve sinh.jpg",
+    "Mat bang/1.jpg", "Mat bang/2.jpg", "Mat bang/3.jpg", "Mat bang/4.jpg", "Mat bang/5.jpg", "Mat bang/6.jpg", "Mat bang/7.jpg", "Mat bang/8.jpg", "Mat bang/9.jpg", "Mat bang/10.jpg",
+    "Mat bang/11.jpg", "Mat bang/12.jpg", "Mat bang/13.jpg", "Mat bang/14.jpg", "Mat bang/15.jpg", "Mat bang/16.jpg", "Mat bang/17.jpg", "Mat bang/18.jpg", "Mat bang/19.jpg", "Mat bang/20.jpg",
+    "Mat bang/21.jpg", "Mat bang/22.jpg", "Mat bang/23.jpg", "Mat bang/24.jpg", "Mat bang/25.jpg", "Mat bang/26.jpg", "Mat bang/27.jpg", "Mat bang/28.jpg", "Mat bang/29.jpg", "Mat bang/30.jpg",
+    "Mat bang/31.jpg", "Mat bang/32.jpg", "Mat bang/33.jpg", "Mat bang/34.jpg", "Mat bang/35.jpg", "Mat bang/36.jpg", "Mat bang/37.jpg",
+    "Cau thang/1.jpg", "Cau thang/2.jpg", "Cau thang/3.jpg", "Cau thang/4.jpg", "Cau thang/5.jpg",
+    "phong ngu/1.jpg", "phong ngu/2.jpg", "phong ngu/3.jpg", "phong ngu/4.jpg", "phong ngu/5.jpg", "phong ngu/6.jpg", "phong ngu/7.jpg", "phong ngu/8.jpg", "phong ngu/9.jpg",
+    "phong ve sinh/1.jpg", "phong ve sinh/2.jpg", "phong ve sinh/3.jpg", "phong ve sinh/4.jpg", "phong ve sinh/5.jpg"
+  ],
+  
+  "space_categories": {
+    "dynamic": ["Sân Trước", "Sảnh Đón", "Phòng Khách", "Phòng Sinh Hoạt Chung", "Bếp", "Phòng Ăn", "Sảnh", "Gara", "Hành Lang"],
+    "static": ["Phòng Ngủ Master", "Phòng Ngủ Con", "Phòng Ngủ Ông Bà", "Phòng Đọc Sách", "Phòng Làm Việc", "Phòng Thờ", "WC Chung", "WC Khép Kín"],
+    "service": ["Khu Giặt Phơi", "Kho", "Hộp Kỹ Thuật (Gen)"],
+    "outdoor_and_buffer": ["Sân Sau", "Giếng Trời", "Ban Công", "Hành Lang", "Sảnh Đệm"],
+    "circulation": ["Cầu Thang Bộ", "Thang Máy"]
+  },
+
+  "dimensional_standards": {
+    "Cầu Thang": {
+      "width_per_flight": "850mm - 900mm",
+      "tread_depth": "230mm - 250mm",
+      "riser_height": "160mm - 210mm",
+      "central_gap": "100mm - 200mm (Mắt thang lấy sáng)",
+      "step_counts": {
+        "ground_to_mezzanine": [13, 17],
+        "ground_to_standard": [17, 21],
+        "standard_flight": [17, 21]
+      }
+    },
+    "Phòng Ngủ": {
+      "min_area_standard": "12m2",
+      "min_area_master": "15m2 - 20m2",
+      "proportion_limit": "Dài:Rộng <= 2:1"
+    },
+    "WC": {
+      "typical_area": "1.5m2 - 3.5m2",
+      "compact_layout": "1 Bồn cầu + 1 Lavabo",
+      "spacious_layout": "Phân chia khô/ướt (Phòng tắm kính phía trong)"
+    },
+    "Bếp & Phòng Ăn": {
+      "min_area": "15m2 - 20m2"
+    },
+    "Phòng Khách": {
+      "min_area": "15m2 - 20m2"
+    },
+    "Hành Lang": {
+      "min_width": "900mm - 1200mm",
+      "preferred_width": "900mm (Ngắn nhất có thể để tối ưu diện tích)"
+    }
+  },
+
+  "equipment_dimensions": {
+    "Vệ Sinh": {
+       "Bồn cầu": "700 x 380 mm",
+       "Lavabo": "450 x 400 mm",
+       "Bồn tắm nằm": "1700 x 750 mm",
+       "Phòng tắm kính": "900 x 900 mm"
+    },
+    "Phòng Khách & Làm việc": {
+       "Sofa băng (3 chỗ)": "2200 x 850 mm",
+       "Bàn trà": "1000 x 500 mm",
+       "Kệ TV": "1800 x 400 mm",
+       "Bàn làm việc": "1200 x 600 mm",
+       "Ghế làm việc": "500 x 500 mm"
+    },
+    "Phòng Ngủ": {
+       "Giường Queen": "1600 x 2000 mm",
+       "Giường King": "1800 x 2000 mm",
+       "Tủ quần áo (3-4 cánh)": "1800 x 600 mm",
+       "Tab đầu giường": "500 x 400 mm",
+       "Bàn trang điểm": "800 x 400 mm"
+    },
+    "Bếp & Phòng Ăn": {
+       "Tủ bếp dưới (mặt đá)": "Sâu 600 mm",
+       "Tủ bếp trên": "Sâu 350 mm",
+       "Bàn ăn 4 người": "1200 x 800 mm",
+       "Bàn ăn 6 người": "1600 x 800 mm",
+       "Tủ lạnh 2 cánh": "900 x 700 mm"
+    }
+  },
+
+  "hard_constraints": [
+    {
+      "rule_name": "Total Area Limit",
+      "formula": "Sum(Room Area) + Stair + Corridor + Wall(10-15%) <= Total Floor Area",
+      "action": "Bắt buộc kiểm tra tổng diện tích không vượt quá diện tích sàn xây dựng."
+    },
+    {
+      "rule_name": "Room Width Constraint",
+      "condition": "Chiều rộng mỗi phòng",
+      "action": "Không được vượt quá chiều rộng khu đất (trừ khi có thiết kế vươn)."
+    },
+    {
+      "rule_name": "Plot Length Cross-check",
+      "condition": "Tổng chiều dài các phòng dọc theo nhà",
+      "action": "Phải <= Tổng chiều dài khu đất."
+    },
+    {
+      "rule_name": "Stair Connectivity Rule",
+      "condition": "Vị trí chân thang (điểm bắt đầu) và điểm kết thúc (chiếu tới)",
+      "action": "Chân thang phải nằm ở không gian chung hoặc hành lang. Chiếu tới phải mở ra lối đi chung/hành lang. Tuyệt đối không đi thẳng vào phòng kín (Ngủ, WC)."
+    },
+    {
+      "rule_name": "Main Entrance Position (Tube House)",
+      "condition": "Nhà phố",
+      "action": "Mặc định cửa chính nằm ở cạnh ngắn (bề rộng nhà). Cạnh dài không mở cửa do sát nhà hàng xóm."
+    },
+    {
+      "rule_name": "Mandatory Skylight",
+      "condition": "Chiều dài nhà > 12m",
+      "action": "Bắt buộc có Giếng trời (Skylight). Phần thông tầng là không gian trống, không đặt thang/WC đi qua khu vực này."
+    },
+    {
+      "rule_name": "Stair Vertical Alignment",
+      "condition": "Nhà nhiều tầng",
+      "action": "Cầu thang phải đồng bộ về vị trí theo trục thẳng đứng giữa các tầng."
+    }
+  ],
+
+  "soft_constraints_and_heuristics": [
+    {
+       "rule_name": "Dynamic-Static Connection",
+       "condition": "Chuyển vùng không gian",
+       "action": "Các khu vực Động có thể thông nhau trực tiếp. Từ Tĩnh qua Động hoặc Tĩnh qua Tĩnh phải qua hành lang/lối đi chung."
+    },
+    {
+      "rule_name": "Central Core Layout (Lõi giao thông)",
+      "condition": "Tối ưu hóa hành lang",
+      "action": "Gom Cầu thang và WC thành một cụm giữa nhà để chia không gian Trước và Sau, giúp hành lang ngắn nhất."
+    },
+    {
+      "rule_name": "Mezzanine Area Limit",
+      "condition": "Tầng lửng",
+      "action": "Diện tích không quá 65% diện tích xây dựng (không tính sân)."
+    },
+    {
+      "rule_name": "Cross Ventilation Pattern",
+      "condition": "Thông gió",
+      "action": "Đặt cửa đi và cửa sổ so le (hướng xéo) để gió lưu thông, tránh vùng đứng gió."
+    },
+    {
+      "rule_name": "WC-Bedroom Layout",
+      "condition": "Nhà vệ sinh trong phòng ngủ",
+      "action": "Cửa WC không nhìn thẳng vào giường ngủ. Chú ý trục đứng thoát nước đồng bộ."
+    },
+    {
+      "rule_name": "Drafting Representation",
+      "condition": "Thể hiện bản vẽ",
+      "action": "Đánh số thứ tự bậc thang, thể hiện chiều đi. Công năng phòng viết tắt nét mờ. Thêm nội thất đặc thù theo kích thước chuẩn."
+    },
+    {
+      "rule_name": "Staircase-WC Optimization",
+      "condition": "Cầu thang & WC",
+      "action": "Tận dụng gầm cầu thang cho WC khách hoặc làm kho chứa đồ nhỏ để tối ưu diện tích sàn (Học từ thư viện Cau thang/3.jpg)."
+    },
+    {
+      "rule_name": "Natural Ventilation in Tube House",
+      "condition": "Thông thoáng nhà ống",
+      "action": "Bố trí giếng trời (skylight) ở giữa ngôi nhà hoặc lồng cầu thang để lấy sáng cho mọi tầng (Học từ thư viện Mat bang/12.jpg)."
+    },
+    {
+      "rule_name": "Bedroom Privacy",
+      "condition": "Sự riêng tư phòng ngủ",
+      "action": "Tránh đặt cửa phòng ngủ đối diện trực tiếp cửa phòng khách hoặc cửa WC chung (Học từ thư viện phong ngu/5.jpg)."
+    }
+  ],
+
+  "analysis_workflow": [
+    "1. Phân tích công năng theo nhu cầu.",
+    "2. Xác định cấu trúc Tầng trệt (Sân trước -> Khách/Động -> Thang -> Bếp -> Ngủ/WC).",
+    "3. Xác định vị trí Cầu thang (Trục đứng liên tầng, diện tích chiếm dụng).",
+    "4. Thiết kế Hành lang ngắn nhất (rộng ~900mm) làm xương sống.",
+    "5. Tính diện tích phòng theo công thức: Rộng x Dài = Diện tích.",
+    "6. Đảm bảo tỷ lệ phòng không vượt quá 2:1."
+  ],
+
+  "adjacency_weights_matrix": {
+    "Sân Trước": { "Phòng Khách": 100, "Gara": 80, "Cầu Thang": 50, "WC Chung": -50, "Phòng Ngủ": -80 },
+    "Phòng Khách": { "Sân Trước": 100, "Bếp": 80, "Cầu Thang": 80, "WC Chung": -50, "Phòng Ngủ": -50 },
+    "Bếp & Ăn": { "Phòng Khách": 80, "Sân Sau": 100, "WC Chung": -80, "Giếng Trời": 80 },
+    "Cầu Thang": { "Phòng Khách": 80, "Phòng Ngủ": 100, "WC Chung": 80, "Phòng Thờ": 80, "Giếng Trời": 100 },
+    "WC Chung": { "Phòng Khách": -50, "Bếp & Ăn": -80, "Phòng Thờ": -100, "Phòng Ngủ": 80, "Giếng Trời": 100 },
+    "Phòng Ngủ": { "Cầu Thang": 100, "WC Chung": 80, "Sân Trước": -80, "Ban Công": 80, "Giếng Trời": 80 }
+  }
+}
